@@ -809,9 +809,15 @@
   <!-- blog:start -->
   <url>
     <loc>https://energiasolarma.com.br/blog/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://energiasolarma.com.br/blog/on-grid-off-grid-hibrido/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://energiasolarma.com.br/blog/energia-solar-1000-kwh-ou-mais/</loc>
