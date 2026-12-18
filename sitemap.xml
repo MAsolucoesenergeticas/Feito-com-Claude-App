@@ -809,9 +809,15 @@
   <!-- blog:start -->
   <url>
     <loc>https://energiasolarma.com.br/blog/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://energiasolarma.com.br/blog/energia-solar-no-campo-granja/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://energiasolarma.com.br/blog/energia-solar-para-empresas/</loc>
