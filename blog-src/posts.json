@@ -597,5 +597,62 @@
    "quanto-custa-energia-solar",
    "quantas-placas-solares-preciso"
   ]
+ },
+ {
+  "slug": "pronaf-energia-solar-produtor-rural",
+  "date": "2027-02-05",
+  "title": "Pronaf e crédito rural para energia solar: como financiar no campo",
+  "seo_title": "Pronaf para energia solar: como financiar no campo",
+  "desc": "Pronaf Bioeconomia financia placa solar: limite de até R$ 250 mil e juros de 3% na safra 25/26. Veja quem pode pedir e o que o banco exige.",
+  "kw": "energia solar pronaf",
+  "hero": "galpoes-de-granja-energia-solar",
+  "heroalt": "Galpões de granja com energia solar",
+  "page": "energia-solar-para-agronegocio-medianeira.html",
+  "city": "medianeira",
+  "to": [
+   "energia-solar-no-campo-granja",
+   "financiamento-energia-solar"
+  ],
+  "min": 5,
+  "cluster": "c5",
+  "lead": 0
+ },
+ {
+  "slug": "pronaf-energia-solar-medianeira",
+  "date": "2027-02-09",
+  "title": "Energia solar no campo em Medianeira: crédito rural e retorno",
+  "seo_title": "Energia solar rural em Medianeira: crédito e retorno",
+  "desc": "511 sistemas rurais já operam em Medianeira. Veja como financiar energia solar no campo com o Pronaf e qual sistema cabe no aviário.",
+  "kw": "energia solar rural medianeira",
+  "hero": "usina-solar-no-solo-granja-lavoura",
+  "heroalt": "Usina solar no solo ao lado de granja e lavoura",
+  "page": "energia-solar-para-agronegocio-medianeira.html",
+  "city": "medianeira",
+  "to": [
+   "pronaf-energia-solar-produtor-rural",
+   "energia-solar-no-campo-granja"
+  ],
+  "min": 5,
+  "cluster": "c5",
+  "lead": 0
+ },
+ {
+  "slug": "pronaf-energia-solar-missal",
+  "date": "2027-02-12",
+  "title": "Energia solar no campo em Missal: crédito rural para suíno e leite",
+  "seo_title": "Energia solar rural em Missal: crédito para o campo",
+  "desc": "35% dos sistemas solares de Missal estão no campo. Veja como financiar usina de 8 kW pelo Pronaf para suinocultura e leite.",
+  "kw": "energia solar rural missal",
+  "hero": "galpoes-de-granja-energia-solar",
+  "heroalt": "Galpões de granja com energia solar",
+  "page": "energia-solar-para-agronegocio-missal.html",
+  "city": "missal",
+  "to": [
+   "pronaf-energia-solar-produtor-rural",
+   "energia-solar-no-campo-granja"
+  ],
+  "min": 5,
+  "cluster": "c5",
+  "lead": 0
  }
 ]
