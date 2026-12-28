@@ -23,7 +23,14 @@
    "onde-comprar-energia-solar"
   ],
   "seo_title": "Quanto custa energia solar em 2026: de R$ 9 mil a R$ 28 mil",
-  "updated": "2026-12-28"
+  "updated": "2026-12-28",
+  "locais": [
+   "orcamento-energia-solar-corbelia.html",
+   "orcamento-energia-solar-braganey.html",
+   "orcamento-energia-solar-cafelandia.html",
+   "orcamento-energia-solar-assis-chateaubriand.html",
+   "orcamento-energia-solar-santa-helena.html"
+  ]
  },
  {
   "slug": "energia-solar-oeste-do-parana",
@@ -38,7 +45,15 @@
   "cluster": "pilar",
   "lead": 1,
   "city": null,
-  "to": []
+  "to": [],
+  "locais": [
+   "energia-solar-foz-do-iguacu.html",
+   "empresa-de-energia-solar-toledo.html",
+   "empresa-de-energia-solar-marechal-candido-rondon.html",
+   "empresa-de-energia-solar-santa-helena.html",
+   "empresa-de-energia-solar-entre-rios-do-oeste.html",
+   "empresa-de-energia-solar-foz-do-iguacu.html"
+  ]
  },
  {
   "slug": "energia-solar-vale-a-pena",
@@ -61,7 +76,12 @@
    "energia-solar-por-assinatura-vale-a-pena",
    "energia-solar-vantagens-e-desvantagens"
   ],
-  "updated": "2026-12-28"
+  "updated": "2026-12-28",
+  "locais": [
+   "energia-solar-residencial-cafelandia.html",
+   "energia-solar-residencial-palotina.html",
+   "energia-solar-residencial-entre-rios-do-oeste.html"
+  ]
  },
  {
   "slug": "energia-solar-conta-da-copel",
@@ -102,7 +122,17 @@
    "energia-solar-no-campo-granja"
   ],
   "seo_title": "Financiamento de energia solar: juros, parcela e taxas",
-  "updated": "2026-12-28"
+  "updated": "2026-12-28",
+  "locais": [
+   "financiamento-energia-solar-braganey.html",
+   "financiamento-energia-solar-cafelandia.html",
+   "financiamento-energia-solar-sao-miguel-do-iguacu.html",
+   "financiamento-energia-solar-marechal-candido-rondon.html",
+   "financiamento-energia-solar-nova-santa-rosa.html",
+   "financiamento-energia-solar-santa-helena.html",
+   "financiamento-energia-solar-entre-rios-do-oeste.html",
+   "financiamento-energia-solar-foz-do-iguacu.html"
+  ]
  },
  {
   "slug": "energia-solar-vai-ser-taxada",
@@ -184,7 +214,15 @@
    "energia-solar-1000-kwh-ou-mais"
   ],
   "seo_title": "Quantas placas solares eu preciso? Conta em 4 passos",
-  "updated": "2026-12-28"
+  "updated": "2026-12-28",
+  "locais": [
+   "instalacao-de-energia-solar-cascavel.html",
+   "instalacao-de-energia-solar-corbelia.html",
+   "instalacao-de-energia-solar-toledo.html",
+   "instalacao-de-energia-solar-sao-miguel-do-iguacu.html",
+   "instalacao-de-energia-solar-assis-chateaubriand.html",
+   "instalacao-de-energia-solar-entre-rios-do-oeste.html"
+  ]
  },
  {
   "slug": "kit-energia-solar-300-kwh",
@@ -280,6 +318,14 @@
   "to": [
    "kit-energia-solar-900-kwh",
    "energia-solar-para-empresas"
+  ],
+  "locais": [
+   "energia-solar-industrial-corbelia.html",
+   "energia-solar-industrial-braganey.html",
+   "energia-solar-industrial-cafelandia.html",
+   "energia-solar-industrial-sao-miguel-do-iguacu.html",
+   "energia-solar-industrial-entre-rios-do-oeste.html",
+   "energia-solar-industrial-foz-do-iguacu.html"
   ]
  },
  {
@@ -340,6 +386,14 @@
    "energia-solar-1000-kwh-ou-mais",
    "financiamento-energia-solar",
    "energia-solar-no-campo-granja"
+  ],
+  "locais": [
+   "energia-solar-para-empresas-corbelia.html",
+   "energia-solar-para-empresas-cafelandia.html",
+   "energia-solar-para-empresas-missal.html",
+   "energia-solar-para-empresas-marechal-candido-rondon.html",
+   "energia-solar-para-empresas-palotina.html",
+   "energia-solar-para-empresas-entre-rios-do-oeste.html"
   ]
  },
  {
@@ -359,6 +413,12 @@
    "energia-solar-para-empresas",
    "financiamento-energia-solar",
    "energia-solar-1000-kwh-ou-mais"
+  ],
+  "locais": [
+   "energia-solar-para-agronegocio-nova-santa-rosa.html",
+   "energia-solar-para-agronegocio-palotina.html",
+   "energia-solar-para-agronegocio-entre-rios-do-oeste.html",
+   "energia-solar-para-agronegocio-foz-do-iguacu.html"
   ]
  },
  {

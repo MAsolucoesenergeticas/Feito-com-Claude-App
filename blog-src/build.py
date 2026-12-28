@@ -106,6 +106,27 @@ CIDADES = {
     "corbelia": "Corbélia", "missal": "Missal", "nova-santa-rosa": "Nova Santa Rosa",
     "entre-rios-do-oeste": "Entre Rios do Oeste", "braganey": "Braganey",
 }
+LOCAL_ROTULO = [  # prefixo do arquivo, texto do link no bloco "Atendimento na regiao"
+    ("orcamento-energia-solar-", "orçamento de energia solar em {c}"),
+    ("financiamento-energia-solar-", "financiamento de energia solar em {c}"),
+    ("energia-solar-residencial-", "energia solar residencial em {c}"),
+    ("energia-solar-para-empresas-", "energia solar para empresas em {c}"),
+    ("energia-solar-industrial-", "energia solar industrial em {c}"),
+    ("energia-solar-para-agronegocio-", "energia solar para o agronegócio em {c}"),
+    ("instalacao-de-energia-solar-", "instalação de energia solar em {c}"),
+    ("empresa-de-energia-solar-", "empresa de energia solar em {c}"),
+    ("energia-solar-", "energia solar em {c}"),
+]
+
+
+def rotulo_local(arq):
+    nome = arq[:-5] if arq.endswith(".html") else arq
+    for pre, rot in LOCAL_ROTULO:
+        if nome.startswith(pre) and nome[len(pre):] in CIDADES:
+            return rot.format(c=CIDADES[nome[len(pre):]])
+    return None
+
+
 SERVICOS = [  # prefixo do arquivo, rotulo do botao, tipo de pagina
     ("orcamento-energia-solar-", "Pedir orçamento em {c}", "orcamento"),
     ("financiamento-energia-solar-", "Ver financiamento em {c}", "financiamento"),
@@ -202,6 +223,15 @@ def expandir(corpo, p, pub_slugs, por_slug):
     if p.get("city"):
         c = p["city"]
         itens.append(f'<li>Mora em {CIDADES[c]}? Veja <a href="/energia-solar-{c}.html">energia solar em {CIDADES[c]}</a></li>')
+    # "locais" em posts.json: paginas de cidade ligadas pelo post (ajuda o Google a achar as nao indexadas)
+    if p.get("locais"):
+        links = []
+        for arq in p["locais"]:
+            rotulo = rotulo_local(arq)
+            if rotulo:
+                links.append(f'<a href="/{arq}">{html.escape(rotulo)}</a>')
+        if links:
+            itens.append('<li>Atendimento na região: ' + ", ".join(links) + '</li>')
     continuar = ('<nav class="post-next" aria-label="Para continuar"><h2>Para continuar</h2><ul>' + "".join(itens) + '</ul></nav>') if itens else ""
 
     corpo = re.sub(r"\[\[cta-link ([^\]]+)\]\]", lambda m: continuar + f_cta_link(m), corpo)
