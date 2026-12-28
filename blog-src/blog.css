@@ -36,3 +36,9 @@
 .post-next h2{font-size:20px;margin:18px 0 10px}
 .post-next ul{margin-left:20px}
 .post-meta a{color:#fff;text-decoration:underline}
+.tabela-wrap{overflow-x:auto;margin:24px 0 26px}
+.tabela{width:100%;border-collapse:collapse;font-size:15.5px;line-height:1.5}
+.tabela th,.tabela td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.tabela th{background:var(--dark);color:#fff;font-weight:600}
+.tabela tbody tr:nth-child(even){background:var(--light)}
+.post .aviso{font-size:15px;background:var(--light);border-left:4px solid var(--primary);padding:14px 18px;border-radius:6px}

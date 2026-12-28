@@ -397,7 +397,7 @@ def main():
 </div></article>
 {mais}'''
         artigo = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "description": p["desc"],
-                  "image": SITE + og, "datePublished": p["date"], "dateModified": p["date"], "inLanguage": "pt-BR",
+                  "image": SITE + og, "datePublished": p["date"], "dateModified": p.get("updated", p["date"]), "inLanguage": "pt-BR",
                   "keywords": p.get("kw", ""),
                   "author": AUTOR,
                   "publisher": {"@id": SITE + "/#organization"},
