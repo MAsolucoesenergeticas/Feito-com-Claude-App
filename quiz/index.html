@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Orçamento de energia solar em 1 minuto | M&amp;A</title>
-<meta name="description" content="Responda 5 perguntas rápidas e fale com um especialista da M&amp;A Soluções Energéticas.">
+<meta name="description" content="Responda 5 perguntas rápidas sobre instalação ou manutenção de energia solar e fale com um especialista da M&amp;A Soluções Energéticas.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#08203A">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
@@ -13,7 +13,7 @@
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Mesmo CSS do site (fontes, variáveis, cabeçalho, botões, rodapé) -->
 <link rel="stylesheet" href="/style.css">
-<!-- v1.18 — Quiz de qualificação de leads (planilha "Leads Quiz - M&A" via Apps Script).
+<!-- v1.19 — Quiz com dois caminhos: instalação e manutenção (planilha "Leads Quiz - M&A" via Apps Script).
      Abaixo, só o layout do quiz, usando as variáveis e medidas do style.css. -->
 <style>
 .quiz-passo   { font-size: 13px; font-weight: 700; color: var(--text); white-space: nowrap; }
@@ -86,7 +86,7 @@
 <header>
   <nav class="nav" aria-label="Topo">
     <a href="/" class="logo">M&amp;A <em>Soluções Energéticas</em></a>
-    <span class="quiz-passo" id="passo">Pergunta 1 de 5</span>
+    <span class="quiz-passo" id="passo">Comece aqui</span>
   </nav>
   <div class="quiz-barra" role="progressbar" aria-label="Progresso do quiz" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><i id="barra"></i></div>
 </header>
@@ -96,9 +96,21 @@
   <div class="container">
   <form id="quiz" novalidate>
 
-    <!-- 1 -->
-    <div class="tela ativa" data-passo="1" data-campo="local">
-      <span class="eyebrow">Orçamento em 1 minuto</span>
+    <!-- 0: escolha do caminho (some quando a URL traz ?tipo=) -->
+    <div class="tela" data-id="inicio">
+      <span class="eyebrow">Atendimento em 1 minuto</span>
+      <h1>O que você precisa?</h1>
+      <p class="lead">Escolha uma opção. No fim, um especialista te atende pelo WhatsApp.</p>
+      <div class="opcoes">
+        <button type="button" class="op" data-caminho="instalacao">Quero instalar energia solar</button>
+        <button type="button" class="op" data-caminho="manutencao">Preciso de manutenção</button>
+      </div>
+      <div class="selos"><span>+380 sistemas instalados</span><span>Projeto com engenheiro (CREA)</span><span>Garantia de 5 anos</span></div>
+    </div>
+
+    <!-- INSTALAÇÃO 1 -->
+    <div class="tela" data-id="local" data-campo="local">
+      <span class="eyebrow js-num">Orçamento em 1 minuto</span>
       <h1>Onde você quer instalar energia solar?</h1>
       <p class="lead">São 5 perguntas rápidas. No fim, um especialista te atende pelo WhatsApp.</p>
       <div class="opcoes">
@@ -109,11 +121,12 @@
         <button type="button" class="op" data-valor="Mais de um local">Mais de um local</button>
       </div>
       <div class="selos"><span>+380 sistemas instalados</span><span>Projeto com engenheiro (CREA)</span><span>Garantia de 5 anos</span></div>
+      <button type="button" class="voltar">← Voltar</button>
     </div>
 
-    <!-- 2 -->
-    <div class="tela" data-passo="2" data-campo="conta">
-      <span class="eyebrow">Pergunta 2</span>
+    <!-- INSTALAÇÃO 2 -->
+    <div class="tela" data-id="conta" data-campo="conta">
+      <span class="eyebrow js-num">Pergunta 2</span>
       <h2>Quanto você paga de luz por mês?</h2>
       <p class="lead">Pode ser um valor aproximado.</p>
       <div class="opcoes">
@@ -125,9 +138,63 @@
       <button type="button" class="voltar">← Voltar</button>
     </div>
 
-    <!-- 3 -->
-    <div class="tela" data-passo="3" data-campo="cidade">
-      <span class="eyebrow">Pergunta 3</span>
+    <!-- INSTALAÇÃO 4 -->
+    <div class="tela" data-id="prazo" data-campo="prazo">
+      <span class="eyebrow js-num">Pergunta 4</span>
+      <h2>Quando você pretende instalar?</h2>
+      <p class="lead">Assim a gente sabe como pode te ajudar melhor.</p>
+      <div class="opcoes">
+        <button type="button" class="op" data-valor="Agora">Agora</button>
+        <button type="button" class="op" data-valor="Em até 3 meses">Em até 3 meses</button>
+        <button type="button" class="op" data-valor="Só pesquisando">Só estou pesquisando</button>
+      </div>
+      <button type="button" class="voltar">← Voltar</button>
+    </div>
+
+    <!-- MANUTENÇÃO 1 -->
+    <div class="tela" data-id="problema" data-campo="problema">
+      <span class="eyebrow js-num">Manutenção em 1 minuto</span>
+      <h1>Qual o problema do seu sistema?</h1>
+      <p class="lead">São 5 perguntas rápidas. Atendemos também sistemas instalados por outras empresas.</p>
+      <div class="opcoes">
+        <button type="button" class="op" data-valor="Geração caiu">A geração caiu</button>
+        <button type="button" class="op" data-valor="Inversor apitando/com erro">Inversor apitando ou com erro</button>
+        <button type="button" class="op" data-valor="Precisa de limpeza">Precisa de limpeza</button>
+        <button type="button" class="op" data-valor="Manutenção preventiva">Manutenção preventiva</button>
+      </div>
+      <div class="selos"><span>Limpeza técnica</span><span>Termografia</span><span>Sistemas de outras empresas</span></div>
+      <button type="button" class="voltar">← Voltar</button>
+    </div>
+
+    <!-- MANUTENÇÃO 2 -->
+    <div class="tela" data-id="placas" data-campo="placas">
+      <span class="eyebrow js-num">Pergunta 2</span>
+      <h2>Quantas placas você tem?</h2>
+      <p class="lead">Se não souber, tudo bem.</p>
+      <div class="opcoes">
+        <button type="button" class="op" data-valor="Até 10">Até 10</button>
+        <button type="button" class="op" data-valor="11 a 30">11 a 30</button>
+        <button type="button" class="op" data-valor="Mais de 30">Mais de 30</button>
+        <button type="button" class="op" data-valor="Não sei">Não sei</button>
+      </div>
+      <button type="button" class="voltar">← Voltar</button>
+    </div>
+
+    <!-- MANUTENÇÃO 3 -->
+    <div class="tela" data-id="instalador" data-campo="instalador">
+      <span class="eyebrow js-num">Pergunta 3</span>
+      <h2>Quem instalou o seu sistema?</h2>
+      <p class="lead">A M&amp;A atende os dois casos.</p>
+      <div class="opcoes">
+        <button type="button" class="op" data-valor="M&A">M&amp;A</button>
+        <button type="button" class="op" data-valor="Outra empresa">Outra empresa</button>
+      </div>
+      <button type="button" class="voltar">← Voltar</button>
+    </div>
+
+    <!-- COMUM: cidade -->
+    <div class="tela" data-id="cidade">
+      <span class="eyebrow js-num">Pergunta 3</span>
       <h2>Qual a sua cidade?</h2>
       <p class="lead">Atendemos o Oeste do Paraná, o Oeste de Santa Catarina e o norte do Rio Grande do Sul.</p>
       <div class="campo">
@@ -139,23 +206,10 @@
       <button type="button" class="voltar">← Voltar</button>
     </div>
 
-    <!-- 4 -->
-    <div class="tela" data-passo="4" data-campo="prazo">
-      <span class="eyebrow">Pergunta 4</span>
-      <h2>Quando você pretende instalar?</h2>
-      <p class="lead">Assim a gente sabe como pode te ajudar melhor.</p>
-      <div class="opcoes">
-        <button type="button" class="op" data-valor="Agora">Agora</button>
-        <button type="button" class="op" data-valor="Em até 3 meses">Em até 3 meses</button>
-        <button type="button" class="op" data-valor="Só pesquisando">Só estou pesquisando</button>
-      </div>
-      <button type="button" class="voltar">← Voltar</button>
-    </div>
-
-    <!-- 5 -->
-    <div class="tela" data-passo="5">
+    <!-- COMUM: contato -->
+    <div class="tela" data-id="contato">
       <span class="eyebrow">Último passo</span>
-      <h2>Para quem a gente manda o orçamento?</h2>
+      <h2 id="contato-titulo">Para quem a gente manda o orçamento?</h2>
       <p class="lead">Seus dados vão só para a equipe da M&amp;A.</p>
       <div class="campo">
         <label for="nome">Seu nome</label>
@@ -166,12 +220,12 @@
         <p class="msg-erro" id="erro-whats">Digite um WhatsApp válido, com DDD. Ex.: (45) 99999-9999</p>
       </div>
       <button type="submit" class="btn btn-seguir" id="enviar">Ver meu resultado</button>
-      <p class="priv">Não enviamos spam. Usamos seu contato só para falar do seu orçamento.</p>
+      <p class="priv">Não enviamos spam. Usamos seu contato só para falar do seu atendimento.</p>
       <button type="button" class="voltar">← Voltar</button>
     </div>
 
     <!-- final -->
-    <div class="tela fim" data-passo="6">
+    <div class="tela fim" data-id="fim">
       <span class="eyebrow">Respostas recebidas</span>
       <h2 id="fim-titulo">Pronto! Recebemos suas respostas.</h2>
       <p class="lead">Toque no botão para falar agora com um especialista. Suas respostas já vão junto na mensagem.</p>
@@ -207,37 +261,67 @@
     'Casa':'casa', 'Comércio/empresa':'comércio/empresa', 'Fazenda/propriedade rural':'fazenda/propriedade rural',
     'Aviário/galpão/silo':'aviário/galpão/silo', 'Mais de um local':'mais de um local'
   };
+  var FRASE_PROBLEMA = {
+    'Geração caiu':'a geração caiu', 'Inversor apitando/com erro':'inversor apitando/com erro',
+    'Precisa de limpeza':'precisa de limpeza', 'Manutenção preventiva':'manutenção preventiva'
+  };
+  var FRASE_PLACAS = {'Até 10':'Até 10 placas', '11 a 30':'Entre 11 e 30 placas', 'Mais de 30':'Mais de 30 placas', 'Não sei':'Não sei quantas placas'};
+  var FRASE_INSTALADOR = {'M&A':'instaladas pela M&A', 'Outra empresa':'instaladas por outra empresa'};
 
-  /* ===== ORIGEM (?origem=), sem parâmetro = direto ===== */
-  var origem = 'direto';
+  /* Sequência de telas de cada caminho */
+  var CAMINHOS = {
+    instalacao: ['local', 'conta', 'cidade', 'prazo', 'contato'],
+    manutencao: ['problema', 'placas', 'instalador', 'cidade', 'contato']
+  };
+  var TIPO_NOME = {instalacao:'instalação', manutencao:'manutenção'};
+
+  /* ===== ORIGEM (?origem=), sem parâmetro = direto; TIPO (?tipo=) pula a Tela 0 ===== */
+  var origem = 'direto', tipoUrl = '';
   try {
-    var o = new URLSearchParams(location.search).get('origem');
+    var qs = new URLSearchParams(location.search);
+    var o = qs.get('origem');
     if (o) { o = o.toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,30); if (o) origem = o; }
+    var t = (qs.get('tipo') || '').toLowerCase();
+    if (CAMINHOS[t]) tipoUrl = t;
   } catch(e){}
 
   /* ID único desta resposta: liga o "clicou" à linha certa da planilha */
   var id = Date.now().toString(36) + Math.random().toString(36).slice(2,8);
-  var dados = {id:id, origem:origem, local:'', conta:'', cidade:'', prazo:'', nome:'', whatsapp:''};
+  var dados = {id:id, origem:origem, tipo:'', local:'', conta:'', cidade:'', prazo:'',
+               problema:'', placas:'', instalador:'', nome:'', whatsapp:''};
 
   var telas = [].slice.call(document.querySelectorAll('.tela'));
   var barra = document.getElementById('barra');
   var passoTxt = document.getElementById('passo');
-  var atual = 1;
+  var caminho = null, atual = 'inicio', iniciou = false;
 
   window.dataLayer = window.dataLayer || [];
-  function evento(nome, extra){ var ev = {event:nome, quiz_origem:origem}; for (var k in extra) ev[k] = extra[k]; dataLayer.push(ev); }
+  function evento(nome, extra){ var ev = {event:nome, quiz_origem:origem, quiz_tipo:dados.tipo}; for (var k in extra) ev[k] = extra[k]; dataLayer.push(ev); }
 
-  function ir(n){
-    atual = n;
-    telas.forEach(function(t){ t.classList.toggle('ativa', +t.dataset.passo === n); });
-    var feito = n >= 6 ? 5 : n - 1;
+  function escolherCaminho(c){
+    caminho = c;
+    dados.tipo = TIPO_NOME[c];
+    document.getElementById('contato-titulo').textContent =
+      c === 'manutencao' ? 'Para quem a gente retorna?' : 'Para quem a gente manda o orçamento?';
+  }
+
+  function ir(nome){
+    atual = nome;
+    telas.forEach(function(t){ t.classList.toggle('ativa', t.dataset.id === nome); });
+    var seq = caminho ? CAMINHOS[caminho] : [];
+    var i = seq.indexOf(nome);
+    var feito = nome === 'fim' ? 5 : (i < 0 ? 0 : i);
     barra.style.width = (feito / 5 * 100) + '%';
     barra.parentNode.setAttribute('aria-valuenow', feito);
-    passoTxt.textContent = n >= 6 ? 'Concluído' : 'Pergunta ' + n + ' de 5';
+    passoTxt.textContent = nome === 'fim' ? 'Concluído' : (i < 0 ? 'Comece aqui' : 'Pergunta ' + (i + 1) + ' de 5');
+    var tela = document.querySelector('.tela.ativa');
+    var num = tela && tela.querySelector('.js-num');
+    if (num && i > 0) num.textContent = 'Pergunta ' + (i + 1);
     window.scrollTo(0, 0);
-    var foco = document.querySelector('.tela.ativa input');
+    var foco = tela && tela.querySelector('input');
     if (foco) setTimeout(function(){ foco.focus(); }, 320);
   }
+  function proxima(){ var seq = CAMINHOS[caminho]; ir(seq[seq.indexOf(atual) + 1]); }
 
   /* Múltipla escolha: avança no toque */
   document.querySelectorAll('.op').forEach(function(b){
@@ -245,22 +329,37 @@
       var tela = b.closest('.tela');
       tela.querySelectorAll('.op').forEach(function(x){ x.classList.remove('sel'); });
       b.classList.add('sel');
+      if (b.dataset.caminho) {
+        escolherCaminho(b.dataset.caminho);
+        setTimeout(function(){ ir(CAMINHOS[caminho][0]); }, 180);
+        return;
+      }
       dados[tela.dataset.campo] = b.dataset.valor;
-      if (atual === 1) evento('quiz_inicio', {});
-      setTimeout(function(){ ir(atual + 1); }, 180);
+      if (!iniciou) { iniciou = true; evento('quiz_inicio', {}); }
+      setTimeout(proxima, 180);
     });
   });
 
+  /* Voltar: na 1ª pergunta volta para a Tela 0 (se ela existir neste acesso) */
   document.querySelectorAll('.voltar').forEach(function(b){
-    b.addEventListener('click', function(){ if (atual > 1) ir(atual - 1); });
+    b.addEventListener('click', function(){
+      var seq = CAMINHOS[caminho], i = seq.indexOf(atual);
+      if (i > 0) ir(seq[i - 1]);
+      else if (!tipoUrl) ir('inicio');
+    });
   });
+  /* Com ?tipo= não há Tela 0: esconde o "Voltar" da primeira pergunta */
+  if (tipoUrl) {
+    var prim = document.querySelector('.tela[data-id="' + CAMINHOS[tipoUrl][0] + '"] .voltar');
+    if (prim) prim.style.display = 'none';
+  }
 
   function erro(campo, msg, on){
     document.getElementById(campo).classList.toggle('erro', on);
     document.getElementById(msg).classList.toggle('on', on);
   }
 
-  /* Pergunta 3: cidade */
+  /* Cidade */
   var cidade = document.getElementById('cidade');
   function seguirCidade(){
     var v = cidade.value.trim().replace(/\s+/g, ' ');
@@ -268,7 +367,7 @@
     erro('cidade', 'erro-cidade', !ok);
     if (!ok) { cidade.focus(); return; }
     dados.cidade = v;
-    ir(4);
+    proxima();
   }
   document.querySelector('.js-seguir').addEventListener('click', seguirCidade);
   cidade.addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); seguirCidade(); } });
@@ -299,8 +398,15 @@
   }
 
   function mensagemWhats(){
-    var de = origem === 'direto' ? 'Vim pelo site.' : 'Vim pelo ' + (NOMES_ORIGEM[origem] || origem) + '.';
-    return 'Olá! ' + de +
+    var de = origem === 'direto' ? 'Vim pelo site' : 'Vim pelo ' + (NOMES_ORIGEM[origem] || origem);
+    if (caminho === 'manutencao') {
+      return 'Olá! ' + de + ' e preciso de manutenção.' +
+        ' Problema: ' + (FRASE_PROBLEMA[dados.problema] || dados.problema.toLowerCase()) + '.' +
+        ' ' + (FRASE_PLACAS[dados.placas] || dados.placas) + ', ' + (FRASE_INSTALADOR[dados.instalador] || dados.instalador) + '.' +
+        ' Cidade: ' + dados.cidade + '.' +
+        ' Nome: ' + dados.nome + '.';
+    }
+    return 'Olá! ' + de + '.' +
       ' Quero instalar em ' + (FRASE_LOCAL[dados.local] || dados.local.toLowerCase()) +
       ', conta de ' + dados.conta.replace('Até ', 'até ').replace('Acima de ', 'acima de ') +
       ', ' + dados.cidade +
@@ -309,8 +415,11 @@
   }
 
   function montarResumo(){
-    var linhas = [['Local', dados.local], ['Conta de luz', dados.conta], ['Cidade', dados.cidade],
-                  ['Prazo', dados.prazo], ['Nome', dados.nome], ['WhatsApp', dados.whatsapp]];
+    var linhas = caminho === 'manutencao'
+      ? [['Problema', dados.problema], ['Placas', dados.placas], ['Quem instalou', dados.instalador],
+         ['Cidade', dados.cidade], ['Nome', dados.nome], ['WhatsApp', dados.whatsapp]]
+      : [['Local', dados.local], ['Conta de luz', dados.conta], ['Cidade', dados.cidade],
+         ['Prazo', dados.prazo], ['Nome', dados.nome], ['WhatsApp', dados.whatsapp]];
     var box = document.getElementById('resumo');
     box.textContent = '';
     linhas.forEach(function(l){
@@ -321,10 +430,11 @@
     });
   }
 
-  /* Pergunta 5: envio (cria a linha com status "não clicou") */
+  /* Último passo: envio (cria a linha com status "não clicou") */
   var enviado = false;
   document.getElementById('quiz').addEventListener('submit', function(e){
     e.preventDefault();
+    if (atual !== 'contato') return;
     var nome = document.getElementById('nome');
     var n = nome.value.trim().replace(/\s+/g, ' ');
     var d = whats.value.replace(/\D/g, '');
@@ -344,9 +454,11 @@
       enviado = true;
       var p = {acao:'novo'}; for (var k in dados) p[k] = dados[k];
       enviar(p, false);
-      evento('generate_lead', {quiz_local:dados.local, quiz_conta:dados.conta, quiz_prazo:dados.prazo});
+      evento('generate_lead', caminho === 'manutencao'
+        ? {quiz_problema:dados.problema, quiz_placas:dados.placas, quiz_instalador:dados.instalador}
+        : {quiz_local:dados.local, quiz_conta:dados.conta, quiz_prazo:dados.prazo});
     }
-    ir(6);
+    ir('fim');
   });
 
   /* Botão final: muda o status para "clicou" e abre o WhatsApp */
@@ -355,7 +467,8 @@
     evento('cta_click', {cta_posicao:'quiz_final', cta_destino:'whatsapp'});
   });
 
-  ir(1);
+  if (tipoUrl) { escolherCaminho(tipoUrl); ir(CAMINHOS[tipoUrl][0]); }
+  else ir('inicio');
 
   /* Tag Manager (GA4) depois da primeira interação ou 4 s, para a página abrir rápido */
   var gtm = false;
