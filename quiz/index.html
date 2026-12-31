@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orçamento de energia solar em 1 minuto | M&amp;A</title>
+<meta name="description" content="Responda 5 perguntas rápidas e fale com um especialista da M&amp;A Soluções Energéticas.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#08203A">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<!-- Mesmo CSS do site (fontes, variáveis, cabeçalho, botões, rodapé) -->
+<link rel="stylesheet" href="/style.css">
+<!-- v1.18 — Quiz de qualificação de leads (planilha "Leads Quiz - M&A" via Apps Script).
+     Abaixo, só o layout do quiz, usando as variáveis e medidas do style.css. -->
+<style>
+.quiz-passo   { font-size: 13px; font-weight: 700; color: var(--text); white-space: nowrap; }
+.quiz-barra   { height: 4px; background: var(--line); }
+.quiz-barra i { display: block; height: 100%; width: 0; background: var(--primary); transition: width .35s ease; }
+.quiz         { padding: 48px 0 72px; background: var(--light); min-height: 70vh; }
+.quiz .container { max-width: 680px; }
+.tela         { display: none; }
+.tela.ativa   { display: block; animation: quizEntra .3s ease; }
+@keyframes quizEntra { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.tela h1, .tela h2 { font-size: clamp(25px,3.1vw,34px); margin: 12px 0 10px; }
+.tela .lead   { font-size: 16.5px; margin-bottom: 26px; color: var(--text); }
+.opcoes       { display: grid; gap: 12px; }
+/* opções no mesmo desenho dos cartões .nav-item do site */
+.op {
+  display: block; width: 100%; text-align: left; cursor: pointer;
+  font-family: var(--font); font-size: 16.5px; font-weight: 700; color: var(--dark); line-height: 1.4;
+  background: #fff; border: 1px solid var(--line); border-left: 3px solid var(--primary);
+  border-radius: 6px; padding: 18px 22px; transition: .28s;
+}
+.op:hover, .op:focus-visible { border-left-color: var(--wa1); box-shadow: 0 12px 30px rgba(8,32,58,.1); transform: translateY(-2px); outline: none; }
+.op.sel       { border-color: var(--wa1); border-left-color: var(--wa1); background: #F0FBF5; }
+.campo label  { display: block; font-size: 14px; font-weight: 700; color: var(--dark); margin: 18px 0 6px; }
+.campo input  {
+  width: 100%; font-family: var(--font); font-size: 17px; font-weight: 500; color: var(--dark);
+  background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 15px 16px; outline: none;
+}
+.campo input:focus { border-color: var(--secondary); box-shadow: 0 0 0 3px rgba(12,99,200,.15); }
+.campo input.erro  { border-color: #D93025; }
+.msg-erro     { display: none; color: #D93025; font-size: 13.5px; font-weight: 600; margin-top: 6px; }
+.msg-erro.on  { display: block; }
+.btn-seguir   { display: block; width: 100%; margin-top: 26px; border: 0; cursor: pointer; font-family: var(--font); background: var(--dark); color: #fff; font-size: 16px; padding: 17px 30px; }
+.btn-seguir:hover { background: var(--secondary); }
+.btn-seguir:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+.voltar       { display: inline-block; margin-top: 18px; background: none; border: 0; cursor: pointer; font-family: var(--font); font-size: 14px; font-weight: 600; color: var(--text); padding: 6px 0; }
+.voltar:hover { color: var(--dark); }
+.selos        { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 26px; font-size: 13.5px; font-weight: 600; color: var(--text); }
+.selos span::before { content: "✓ "; color: var(--wa2); font-weight: 800; }
+.fim          { text-align: center; }
+.fim .wa-block { margin-top: 26px; }
+.fim .wa-hint { color: var(--text); }
+.resumo       { text-align: left; background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 8px 22px; margin-top: 30px; font-size: 15px; }
+.resumo div   { display: flex; justify-content: space-between; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.resumo div:last-child { border: 0; }
+.resumo b     { color: var(--dark); text-align: right; }
+.priv         { font-size: 12.5px; color: var(--text); margin-top: 12px; text-align: center; line-height: 1.5; }
+@media (max-width: 600px) {
+  .quiz { padding: 30px 0 56px; }
+  .topbar span:first-child { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .tela.ativa { animation: none; } .quiz-barra i { transition: none; } }
+</style>
+</head>
+<body>
+
+<svg style="display:none" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24">
+    <path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.9-.95 1.08-.17.18-.35.2-.65.07-.3-.15-1.13-.42-2.15-1.33-.8-.71-1.33-1.58-1.48-1.88-.15-.3-.02-.47.13-.62.15-.15.3-.35.45-.53.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.68-1.62-.93-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/>
+    <path d="M12 0C5.37 0 0 5.37 0 12c0 2.12.55 4.11 1.51 5.84L0 24l6.33-1.66A11.94 11.94 0 0 0 12 24c6.63 0 12-5.37 12-12S18.63 0 12 0zm0 21.82c-1.87 0-3.62-.51-5.13-1.4l-.37-.22-3.79.99 1.01-3.7-.24-.38A9.77 9.77 0 0 1 2.18 12C2.18 6.58 6.58 2.18 12 2.18S21.82 6.58 21.82 12 17.42 21.82 12 21.82z"/>
+  </symbol>
+</svg>
+
+<div class="topbar">
+  <div class="container">
+    <span>Seg a Sex · 8h às 18h · Sáb 8h às 12h</span>
+    <span>Atendimento: <a href="tel:+5545991262160">(45) 99126-2160</a></span>
+  </div>
+</div>
+
+<header>
+  <nav class="nav" aria-label="Topo">
+    <a href="/" class="logo">M&amp;A <em>Soluções Energéticas</em></a>
+    <span class="quiz-passo" id="passo">Pergunta 1 de 5</span>
+  </nav>
+  <div class="quiz-barra" role="progressbar" aria-label="Progresso do quiz" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><i id="barra"></i></div>
+</header>
+
+<main id="conteudo">
+<section class="quiz">
+  <div class="container">
+  <form id="quiz" novalidate>
+
+    <!-- 1 -->
+    <div class="tela ativa" data-passo="1" data-campo="local">
+      <span class="eyebrow">Orçamento em 1 minuto</span>
+      <h1>Onde você quer instalar energia solar?</h1>
+      <p class="lead">São 5 perguntas rápidas. No fim, um especialista te atende pelo WhatsApp.</p>
+      <div class="opcoes">
+        <button type="button" class="op" data-valor="Casa">Casa</button>
+        <button type="button" class="op" data-valor="Comércio/empresa">Comércio/empresa</button>
+        <button type="button" class="op" data-valor="Fazenda/propriedade rural">Fazenda/propriedade rural</button>
+        <button type="button" class="op" data-valor="Aviário/galpão/silo">Aviário/galpão/silo</button>
+        <button type="button" class="op" data-valor="Mais de um local">Mais de um local</button>
+      </div>
+      <div class="selos"><span>+380 sistemas instalados</span><span>Projeto com engenheiro (CREA)</span><span>Garantia de 5 anos</span></div>
+    </div>
+
+    <!-- 2 -->
+    <div class="tela" data-passo="2" data-campo="conta">
+      <span class="eyebrow">Pergunta 2</span>
+      <h2>Quanto você paga de luz por mês?</h2>
+      <p class="lead">Pode ser um valor aproximado.</p>
+      <div class="opcoes">
+        <button type="button" class="op" data-valor="Até R$300">Até R$300</button>
+        <button type="button" class="op" data-valor="R$300–1.000">R$300 a R$1.000</button>
+        <button type="button" class="op" data-valor="R$1.000–5.000">R$1.000 a R$5.000</button>
+        <button type="button" class="op" data-valor="Acima de R$5.000">Acima de R$5.000</button>
+      </div>
+      <button type="button" class="voltar">← Voltar</button>
+    </div>
+
+    <!-- 3 -->
+    <div class="tela" data-passo="3" data-campo="cidade">
+      <span class="eyebrow">Pergunta 3</span>
+      <h2>Qual a sua cidade?</h2>
+      <p class="lead">Atendemos o Oeste do Paraná, o Oeste de Santa Catarina e o norte do Rio Grande do Sul.</p>
+      <div class="campo">
+        <label for="cidade">Cidade</label>
+        <input id="cidade" name="cidade" type="text" autocomplete="address-level2" placeholder="Ex.: Cascavel" maxlength="60">
+        <p class="msg-erro" id="erro-cidade">Digite o nome da sua cidade.</p>
+      </div>
+      <button type="button" class="btn btn-seguir js-seguir">Continuar</button>
+      <button type="button" class="voltar">← Voltar</button>
+    </div>
+
+    <!-- 4 -->
+    <div class="tela" data-passo="4" data-campo="prazo">
+      <span class="eyebrow">Pergunta 4</span>
+      <h2>Quando você pretende instalar?</h2>
+      <p class="lead">Assim a gente sabe como pode te ajudar melhor.</p>
+      <div class="opcoes">
+        <button type="button" class="op" data-valor="Agora">Agora</button>
+        <button type="button" class="op" data-valor="Em até 3 meses">Em até 3 meses</button>
+        <button type="button" class="op" data-valor="Só pesquisando">Só estou pesquisando</button>
+      </div>
+      <button type="button" class="voltar">← Voltar</button>
+    </div>
+
+    <!-- 5 -->
+    <div class="tela" data-passo="5">
+      <span class="eyebrow">Último passo</span>
+      <h2>Para quem a gente manda o orçamento?</h2>
+      <p class="lead">Seus dados vão só para a equipe da M&amp;A.</p>
+      <div class="campo">
+        <label for="nome">Seu nome</label>
+        <input id="nome" name="nome" type="text" autocomplete="name" placeholder="Nome e sobrenome" maxlength="80">
+        <p class="msg-erro" id="erro-nome">Digite seu nome.</p>
+        <label for="whats">WhatsApp com DDD</label>
+        <input id="whats" name="whats" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="(45) 99999-9999" maxlength="15">
+        <p class="msg-erro" id="erro-whats">Digite um WhatsApp válido, com DDD. Ex.: (45) 99999-9999</p>
+      </div>
+      <button type="submit" class="btn btn-seguir" id="enviar">Ver meu resultado</button>
+      <p class="priv">Não enviamos spam. Usamos seu contato só para falar do seu orçamento.</p>
+      <button type="button" class="voltar">← Voltar</button>
+    </div>
+
+    <!-- final -->
+    <div class="tela fim" data-passo="6">
+      <span class="eyebrow">Respostas recebidas</span>
+      <h2 id="fim-titulo">Pronto! Recebemos suas respostas.</h2>
+      <p class="lead">Toque no botão para falar agora com um especialista. Suas respostas já vão junto na mensagem.</p>
+      <a class="btn-wa wa-lg wa-block" id="btn-wa" href="https://wa.me/5545991262160" target="_blank" rel="noopener noreferrer">
+        <svg class="ico-wa" aria-hidden="true"><use href="#i-wa"></use></svg>Falar com especialista
+      </a>
+      <span class="wa-hint">Atendimento humano · Seg a Sex · 8h às 18h · Sáb 8h às 12h</span>
+      <div class="resumo" id="resumo"></div>
+    </div>
+
+  </form>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="container">
+    <div class="copy">
+      &copy; 2026 M&amp;A Soluções Energéticas · CNPJ 35.022.477/0001-52 · Todos os direitos reservados
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  /* ===== CONFIGURAÇÃO ===== */
+  /* Cole aqui a URL do Web App do Apps Script (termina em /exec) */
+  var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw6IVwA1UrXccJNESDPkC_hbJaxB7oM1vDs_4NwInj0dSPdWUpYgTExvlE4x8vqyRNtXw/exec';
+  var WHATS = '5545991262160';
+
+  var NOMES_ORIGEM = {instagram:'Instagram', facebook:'Facebook', youtube:'YouTube'};
+  var FRASE_LOCAL = {
+    'Casa':'casa', 'Comércio/empresa':'comércio/empresa', 'Fazenda/propriedade rural':'fazenda/propriedade rural',
+    'Aviário/galpão/silo':'aviário/galpão/silo', 'Mais de um local':'mais de um local'
+  };
+
+  /* ===== ORIGEM (?origem=), sem parâmetro = direto ===== */
+  var origem = 'direto';
+  try {
+    var o = new URLSearchParams(location.search).get('origem');
+    if (o) { o = o.toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,30); if (o) origem = o; }
+  } catch(e){}
+
+  /* ID único desta resposta: liga o "clicou" à linha certa da planilha */
+  var id = Date.now().toString(36) + Math.random().toString(36).slice(2,8);
+  var dados = {id:id, origem:origem, local:'', conta:'', cidade:'', prazo:'', nome:'', whatsapp:''};
+
+  var telas = [].slice.call(document.querySelectorAll('.tela'));
+  var barra = document.getElementById('barra');
+  var passoTxt = document.getElementById('passo');
+  var atual = 1;
+
+  window.dataLayer = window.dataLayer || [];
+  function evento(nome, extra){ var ev = {event:nome, quiz_origem:origem}; for (var k in extra) ev[k] = extra[k]; dataLayer.push(ev); }
+
+  function ir(n){
+    atual = n;
+    telas.forEach(function(t){ t.classList.toggle('ativa', +t.dataset.passo === n); });
+    var feito = n >= 6 ? 5 : n - 1;
+    barra.style.width = (feito / 5 * 100) + '%';
+    barra.parentNode.setAttribute('aria-valuenow', feito);
+    passoTxt.textContent = n >= 6 ? 'Concluído' : 'Pergunta ' + n + ' de 5';
+    window.scrollTo(0, 0);
+    var foco = document.querySelector('.tela.ativa input');
+    if (foco) setTimeout(function(){ foco.focus(); }, 320);
+  }
+
+  /* Múltipla escolha: avança no toque */
+  document.querySelectorAll('.op').forEach(function(b){
+    b.addEventListener('click', function(){
+      var tela = b.closest('.tela');
+      tela.querySelectorAll('.op').forEach(function(x){ x.classList.remove('sel'); });
+      b.classList.add('sel');
+      dados[tela.dataset.campo] = b.dataset.valor;
+      if (atual === 1) evento('quiz_inicio', {});
+      setTimeout(function(){ ir(atual + 1); }, 180);
+    });
+  });
+
+  document.querySelectorAll('.voltar').forEach(function(b){
+    b.addEventListener('click', function(){ if (atual > 1) ir(atual - 1); });
+  });
+
+  function erro(campo, msg, on){
+    document.getElementById(campo).classList.toggle('erro', on);
+    document.getElementById(msg).classList.toggle('on', on);
+  }
+
+  /* Pergunta 3: cidade */
+  var cidade = document.getElementById('cidade');
+  function seguirCidade(){
+    var v = cidade.value.trim().replace(/\s+/g, ' ');
+    var ok = v.length >= 2;
+    erro('cidade', 'erro-cidade', !ok);
+    if (!ok) { cidade.focus(); return; }
+    dados.cidade = v;
+    ir(4);
+  }
+  document.querySelector('.js-seguir').addEventListener('click', seguirCidade);
+  cidade.addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); seguirCidade(); } });
+
+  /* Máscara do WhatsApp: (45) 99999-9999 */
+  var whats = document.getElementById('whats');
+  whats.addEventListener('input', function(){
+    var d = whats.value.replace(/\D/g, '').slice(0, 11);
+    var f = d;
+    if (d.length > 2) f = '(' + d.slice(0,2) + ') ' + d.slice(2);
+    if (d.length > 6) f = '(' + d.slice(0,2) + ') ' + d.slice(2, d.length - 4) + '-' + d.slice(-4);
+    whats.value = f;
+  });
+  function whatsValido(d){
+    if (!/^[1-9][1-9]/.test(d)) return false;              /* DDD de 11 a 99 */
+    if (d.length === 11) return d.charAt(2) === '9';       /* celular */
+    return d.length === 10 && /[2-5]/.test(d.charAt(2));   /* fixo */
+  }
+
+  function enviar(payload, beacon){
+    if (!/^https:\/\/script\.google\.com\//.test(SCRIPT_URL)) return;
+    var corpo = JSON.stringify(payload);
+    /* text/plain evita a checagem de CORS do navegador; o Apps Script lê o JSON do mesmo jeito */
+    if (beacon && navigator.sendBeacon &&
+        navigator.sendBeacon(SCRIPT_URL, new Blob([corpo], {type:'text/plain;charset=utf-8'}))) return;
+    fetch(SCRIPT_URL, {method:'POST', mode:'no-cors', keepalive:true,
+      headers:{'Content-Type':'text/plain;charset=utf-8'}, body:corpo}).catch(function(){});
+  }
+
+  function mensagemWhats(){
+    var de = origem === 'direto' ? 'Vim pelo site.' : 'Vim pelo ' + (NOMES_ORIGEM[origem] || origem) + '.';
+    return 'Olá! ' + de +
+      ' Quero instalar em ' + (FRASE_LOCAL[dados.local] || dados.local.toLowerCase()) +
+      ', conta de ' + dados.conta.replace('Até ', 'até ').replace('Acima de ', 'acima de ') +
+      ', ' + dados.cidade +
+      ', prazo: ' + dados.prazo.toLowerCase() + '.' +
+      ' Nome: ' + dados.nome + '.';
+  }
+
+  function montarResumo(){
+    var linhas = [['Local', dados.local], ['Conta de luz', dados.conta], ['Cidade', dados.cidade],
+                  ['Prazo', dados.prazo], ['Nome', dados.nome], ['WhatsApp', dados.whatsapp]];
+    var box = document.getElementById('resumo');
+    box.textContent = '';
+    linhas.forEach(function(l){
+      var div = document.createElement('div');
+      var s = document.createElement('span'); s.textContent = l[0];
+      var b = document.createElement('b'); b.textContent = l[1];
+      div.appendChild(s); div.appendChild(b); box.appendChild(div);
+    });
+  }
+
+  /* Pergunta 5: envio (cria a linha com status "não clicou") */
+  var enviado = false;
+  document.getElementById('quiz').addEventListener('submit', function(e){
+    e.preventDefault();
+    var nome = document.getElementById('nome');
+    var n = nome.value.trim().replace(/\s+/g, ' ');
+    var d = whats.value.replace(/\D/g, '');
+    var okN = n.length >= 2, okW = whatsValido(d);
+    erro('nome', 'erro-nome', !okN);
+    erro('whats', 'erro-whats', !okW);
+    if (!okN) { nome.focus(); return; }
+    if (!okW) { whats.focus(); return; }
+
+    dados.nome = n;
+    dados.whatsapp = whats.value;
+    document.getElementById('btn-wa').href = 'https://wa.me/' + WHATS + '?text=' + encodeURIComponent(mensagemWhats());
+    document.getElementById('fim-titulo').textContent = 'Pronto, ' + n.split(' ')[0] + '! Recebemos suas respostas.';
+    montarResumo();
+
+    if (!enviado) {
+      enviado = true;
+      var p = {acao:'novo'}; for (var k in dados) p[k] = dados[k];
+      enviar(p, false);
+      evento('generate_lead', {quiz_local:dados.local, quiz_conta:dados.conta, quiz_prazo:dados.prazo});
+    }
+    ir(6);
+  });
+
+  /* Botão final: muda o status para "clicou" e abre o WhatsApp */
+  document.getElementById('btn-wa').addEventListener('click', function(){
+    enviar({acao:'clicou', id:id}, true);
+    evento('cta_click', {cta_posicao:'quiz_final', cta_destino:'whatsapp'});
+  });
+
+  ir(1);
+
+  /* Tag Manager (GA4) depois da primeira interação ou 4 s, para a página abrir rápido */
+  var gtm = false;
+  function carregaGTM(){
+    if (gtm) return; gtm = true;
+    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-P4SMG4ZH');
+  }
+  ['pointerdown','keydown','touchstart','scroll'].forEach(function(ev){ window.addEventListener(ev, carregaGTM, {once:true, passive:true}); });
+  setTimeout(carregaGTM, 4000);
+})();
+</script>
+</body>
+</html>
